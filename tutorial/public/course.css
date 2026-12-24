@@ -1,0 +1,62 @@
+/* Layout and course pages. The exercises have their own styles in practice.css, loaded first. */
+@font-face { font-family: Figtree; src: url(fonts/figtree.woff2) format("woff2"); font-weight: 300 900; font-display: swap; }
+
+.shell { display: grid; grid-template-columns: 290px minmax(0, 1fr); min-height: 100vh; }
+aside { background: var(--deep); color: #fff; padding: 24px 16px; position: sticky; top: 0; height: 100vh; overflow-y: auto; }
+aside h2 { font-size: 20px; margin: 0 10px 6px; }
+aside p { margin: 0 10px 14px; font-size: 14px; color: #d5e2d9; }
+#nav { display: grid; gap: 2px; margin-bottom: 20px; }
+#nav a { display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 44px; padding: 8px 12px; border-radius: 10px; color: #fff; text-decoration: none; }
+#nav a:hover { background: #2c4237; }
+#nav [aria-current] { background: var(--yel); color: #17261f; font-weight: 800; }
+#shop { border-radius: 10px; padding: 12px; background: #2c4237; color: #fff; }
+#shop.down { background: #8c3a1b; }
+#shop a { color: var(--yel); }
+#shop code { white-space: nowrap; }
+#saved:empty, #score:empty { display: none; }
+
+main { padding-bottom: 40px; }
+.sheet { padding: clamp(24px, 4vw, 56px) clamp(16px, 5vw, 64px) 0; max-width: 900px; }
+.sheet h1 { font-size: clamp(30px, 4.5vw, 44px); outline: none; }
+.sheet h2 { font-size: 24px; margin: 36px 0 12px; }
+.lead { font-size: 19px; }
+.sheet a:not(.button) { color: var(--ok); }
+.button { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 18px; border-radius: 99px; border: 1px solid var(--line); color: var(--ink); font-weight: 600; text-decoration: none; }
+.button.go { background: var(--yel); border-color: var(--yel); color: #17261f; }
+.skills { display: flex; flex-wrap: wrap; gap: 4px 28px; color: var(--soft); max-width: none; }
+.quiet { color: var(--soft); }
+.weak { font-size: 19px; border-radius: 14px; background: var(--mist); padding: 16px 18px; }
+.tip { background: var(--mist); border-radius: 14px; padding: 16px 18px; margin-top: 24px; max-width: none; }
+
+.prompt { background: var(--deep); color: #fff; border-radius: 14px; padding: 18px; }
+.prompt pre { white-space: pre-wrap; overflow-wrap: anywhere; font: 15px/1.6 Figtree, system-ui, sans-serif; margin-bottom: 16px; }
+.prompt mark { background: #2c4237; color: #fff; border-radius: 4px; padding: 1px 3px; }
+.prompt mark.blank { background: var(--yel); color: #17261f; }
+.field { margin: 0 0 16px; }
+.field label { display: block; font-weight: 600; margin-bottom: 6px; }
+textarea { width: 100%; font: 16px/1.5 Figtree, system-ui, sans-serif; padding: 10px 12px; border: 1px solid var(--soft); border-radius: 10px; background: var(--bg); color: var(--ink); resize: vertical; }
+textarea::placeholder { color: var(--soft); opacity: 1; }
+
+.ticks, .keep { list-style: none; padding: 0; margin: 0 0 14px; }
+.ticks label { display: flex; gap: 12px; padding: 10px 0; cursor: pointer; }
+.ticks input { width: 22px; height: 22px; margin: 1px 0 0; flex: none; accent-color: #1d5c47; }
+.parts > div, .facts > div { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 16px; padding: 12px 0; border-top: 1px solid var(--line); }
+.parts dt, .facts dt { font-weight: 800; }
+.parts dd, .facts dd { margin: 0; }
+.parts small { display: block; font-size: 15px; color: var(--soft); }
+.keep li { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 12px 0; border-top: 1px solid var(--line); }
+.keep p { margin: 0; }
+.keep button { flex: none; }
+details { border-top: 1px solid var(--line); padding: 12px 0; }
+summary { cursor: pointer; font-weight: 600; min-height: 28px; }
+#exercise { margin-top: 48px; }
+#exercise .band { padding-inline: clamp(16px, 5vw, 64px); }
+#foot { display: flex; flex-wrap: wrap; gap: 10px; padding-top: 36px; }
+
+@media (max-width: 900px) {
+  .shell { display: block; }
+  aside { position: static; height: auto; padding: 16px 16px 14px; }
+  #nav { display: flex; overflow-x: auto; margin-bottom: 12px; }
+  #nav a { flex: none; }
+  .parts > div, .facts > div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+}

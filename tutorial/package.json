@@ -1,0 +1,13 @@
+{
+  "name": "coffee-tea-co2-tutorial",
+  "version": "1.0.0",
+  "private": true,
+  "description": "An interactive course in browser UI test automation, using the Coffee & Tea Co2 shop",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "engines": {
+    "node": ">=20.9"
+  }
+}

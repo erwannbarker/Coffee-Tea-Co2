@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UI test course</title>
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="practice.css">
+<link rel="stylesheet" href="course.css">
+</head>
+<body>
+<div class="shell">
+<aside>
+<h2>UI test course</h2>
+<p><span id="progress"></span><br><span id="score"></span></p>
+<nav id="nav" aria-label="Course"></nav>
+<p id="shop" role="status">Looking for the shop…</p>
+<p id="saved" role="alert"></p>
+</aside>
+<main>
+<div class="sheet" id="page"></div>
+<div id="exercise" hidden>
+<section class="band" id="locators"><div class="in">
+<h2>Write a locator that finds it</h2>
+<p>Type a locator and the matches light up in the page and its HTML. The markup is taken from the real shop and shortened.</p>
+<div class="pips" id="p1"></div>
+<div class="lab"><div>
+<h3 id="ltask"></h3>
+<div role="radiogroup" aria-label="Locator type"><label class="r"><input type="radio" name="k" id="kcss" checked> CSS selector</label><label class="r"><input type="radio" name="k" id="kxp"> XPath</label></div>
+<label for="loc">Your locator</label>
+<input id="loc" class="mono" autocomplete="off" autocapitalize="none" spellcheck="false">
+<pre id="java"></pre>
+<div class="say" id="lsay" aria-live="polite"></div>
+<div class="row" style="margin-top:14px"><button id="lhint">Show a hint</button><button id="lans">Show an answer</button><button id="lnext" class="go">Next element</button></div>
+</div><div>
+<div id="stage" inert></div>
+<div id="src" class="mono" tabindex="0" aria-label="HTML of the page"></div>
+</div></div>
+</div></section>
+
+<section class="band" id="prompts"><div class="in">
+<h2>Give Claude what it can't guess</h2>
+<p>Each prompt starts out too vague. Tick only the lines that would really change the answer, and watch the prompt grow. Some lines add nothing.</p>
+<div class="pips" id="p2"></div>
+<div class="lab"><div><h3 id="ctask"></h3><div id="copts"></div>
+<div class="row" style="margin-top:14px"><button id="ccheck" class="go">Check my choices</button><button id="cnext">Next prompt</button></div></div>
+<div><pre id="built"></pre><div class="say" id="csay" aria-live="polite"></div></div></div>
+</div></section>
+
+<section class="band" id="review"><div class="in">
+<h2>Click the line that would let you down</h2>
+<p>This is the sort of code an AI assistant can hand you. It looks fine at first glance, but one line in each test is a problem.</p>
+<div class="pips" id="p3"></div>
+<h3 id="rtask"></h3><div class="code" id="rcode"></div>
+<div class="say" id="rsay" aria-live="polite"></div>
+<div class="row" style="margin-top:14px"><button id="rnext" class="go">Next test</button><button id="reset">Clear exercise progress</button></div>
+</div></section>
+</div>
+<div class="sheet" id="foot"></div>
+</main>
+</div>
+<script src="practice.js"></script>
+<script src="steps.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
